@@ -543,7 +543,7 @@ ul li::before {
     padding: 20px 20px;
     background: var(--color-bg-dark);
     color: #d1d5db;
-    margin-top: 20px;
+    margin-top: 0px;
 }
 
 .yorii {
