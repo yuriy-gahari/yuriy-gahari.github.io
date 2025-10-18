@@ -426,10 +426,6 @@ ul li::before {
 }
 
 .timeline-item.connected-block::before {
-    left: 18px;
-    top: 8px;
-    width: 20px;
-    height: 20px;
     background: var(--color-primary);
     box-shadow: 
         0 0 0 2px var(--color-accent),
@@ -617,6 +613,24 @@ ul li::before {
 }
 
 .section-title-full {
-    word-break: break-word;
-    hyphens: auto;
+    word-break: normal; /* вместо break-word */
+    overflow-wrap: break-word; /* лучшее решение для переноса */
+}
+
+@media (max-width: 480px) {
+    .section-title-full {
+        font-size: 26px;
+        padding: 20px 15px;
+        line-height: 1.3;
+        /* Добавляем безопасные переносы */
+        hyphens: manual; /* вместо auto */
+    }
+    
+    /* Убедимся, что все кружочки одинаковые на мобильных */
+    .timeline-item::before {
+        left: 13px;
+        top: 8px;
+        width: 20px;
+        height: 20px;
+    }
 }
