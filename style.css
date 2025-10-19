@@ -20,9 +20,23 @@
     
     --color-border: #e5e7eb;
     --color-border-dashed: #ffa731;
+    --color-connection-elements: #fbbf24; /* <--- ВОТ ПАРАМЕТР ЦВЕТА */
     
     /* ТЕНИ */
     --shadow-regular: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+-- INSERT --
+.connected-block {
+    padding: 15px;
+    border: 4px dotted; /* Цвет убран, будет задаваться модификатором */
+    border-radius: var(--border-radius);
+    position: relative;
+    z-index: 2;
+}
+
+.connected-block--left,
+.connected-block--right {
+    border-color: var(--color-connection-elements);
+}
     --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
     --shadow-button: 0 4px 15px rgba(245, 158, 11, 0.4);
     
@@ -87,6 +101,7 @@ body {
     color: var(--color-text-dark);
     border-radius: var(--border-radius);
     box-shadow: var(--shadow-regular);
+    text-wrap: balance; /* <-- ИСПРАВЛЕНИЕ: Предотвращаем некрасивые переносы */
 }
 
 .section-alt .section-title-full {
@@ -142,6 +157,13 @@ body {
     margin: 0 auto;
     position: relative;
     opacity: 0.95;
+}
+
+/* ИСПРАВЛЕНИЕ: Уменьшаем межстрочный интервал на мобильных */
+@media (max-width: 480px) {
+    .hero h1 {
+        line-height: 1.2;
+    }
 }
 
 /* ===== КАРТОЧКИ ===== */
@@ -413,24 +435,17 @@ ul li::before {
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Связанные блоки в таймлайне */
-.timeline-item.connected-block {
-    padding-left: 60px !important;
-    margin-bottom: 30px !important;
+/* Специальный отступ для пункта таймлайна с вложенным блоком */
+.timeline-item--connected {
+    margin-bottom: 30px;
 }
 
-.timeline-item.connected-block strong,
-.timeline-item.connected-block span {
-    background: rgba(255, 167, 49, 0.15);
-    border: 1px solid rgba(255, 167, 49, 0.3);
+/* Вытягиваем вложенный блок влево, чтобы он охватил точку */
+.timeline-item--connected .connected-block {
+    margin-left: -50px;
+    padding-left: 45px;
 }
 
-.timeline-item.connected-block::before {
-    background: var(--color-primary);
-    box-shadow: 
-        0 0 0 2px var(--color-accent),
-        0 4px 12px rgba(255, 167, 49, 0.6);
-}
 
 /* ===== АНОНСЫ ===== */
 .anons-header {
@@ -470,10 +485,18 @@ ul li::before {
 
 .connected-block {
     padding: 15px;
-    border: 2px dashed var(--color-border-dashed);
+    border: 4px dotted; /* Цвет убран, будет задаваться модификатором */
     border-radius: var(--border-radius);
     position: relative;
     z-index: 2;
+}
+
+.connected-block--left {
+    border-color: white;
+}
+
+.connected-block--right {
+    border-color: var(--color-purple-accent);
 }
 
 /* ===== CTA КНОПКИ И СЕКЦИИ ===== */
@@ -495,6 +518,14 @@ ul li::before {
     font-weight: 800;
     margin-bottom: 15px;
     color: var(--color-text-dark);
+}
+
+/* Уменьшаем шрифт в CTA на мобильных */
+@media (max-width: 480px) {
+    .cta-final h3 {
+        font-size: 20px;
+        line-height: 1.4;
+    }
 }
 
 .cta-button {
@@ -633,4 +664,9 @@ ul li::before {
         width: 20px;
         height: 20px;
     }
+}
+
+/* Стили для JS-созданной линии */
+#line-connection {
+    background: transparent !important;
 }
